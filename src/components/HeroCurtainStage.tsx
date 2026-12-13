@@ -50,7 +50,7 @@ const STYLES = `
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  filter: drop-shadow(0 1px 2px rgba(255,255,255,.75));
+  
   animation: hc-shimmer 7s linear infinite;
 }
 .hc-maroon {
@@ -73,8 +73,13 @@ const STYLES = `
     filter 900ms ease-out var(--d, 0ms);
 }
 .hc-in .hc-line { opacity: 1; transform: none; filter: blur(0); }
-.hc-in .hc-line.hc-gold { filter: drop-shadow(0 1px 2px rgba(255,255,255,.75)); }
-
+ 
+.hc-line.hc-gold {
+  filter: none;
+  transition:
+    opacity 900ms ease-out var(--d, 0ms),
+    transform 900ms cubic-bezier(.2,.7,.2,1) var(--d, 0ms);
+}
 /* ---------- ornamental divider ---------- */
 .hc-orn {
   display: flex; align-items: center; justify-content: center;
