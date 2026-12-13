@@ -65,7 +65,7 @@ export const TRANSLATIONS = {
       kicker: 'The Couple',
       heading: 'Bride & Groom',
       brideRole: 'The Bride',
-      brideName: 'Dr. Ameera Muskan',
+      brideName: 'Ameera Muskan',
       brideQual: '(Pharm D)',
       brideRel: 'D/o',
       brideFather: 'Mr. Amjad',

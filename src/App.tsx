@@ -171,7 +171,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
       {showSplash && (
         <SplashLoader
-          durationMs={8000}
+          durationMs={5000}
           lang={lang}
           onComplete={() => setShowSplash(false)}
         />
@@ -199,7 +199,7 @@ export default function App() {
         {/* Global 3D love symbols rendered outside all section components (excluded from hero) */}
         {showGlobalHearts && <Floating3DHearts />}
 
-        <div className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12 flex flex-col gap-12 lg:gap-16">
+        <div className="flex-1 w-full mt-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12 flex flex-col gap-12 lg:gap-16">
           <ScratchRevealCard lang={lang} />
           <CoupleSection lang={lang} />
           <EventsSection lang={lang} />

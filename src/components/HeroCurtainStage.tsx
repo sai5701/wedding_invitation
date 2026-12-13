@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Play, ChevronDown } from 'lucide-react';
+import { Play, ChevronDown, Mail, MailIcon } from 'lucide-react';
 import { AppLanguage, TRANSLATIONS } from '../data/translations';
 
 const HERO_VIDEO_SRC =
@@ -133,6 +133,15 @@ export const HeroCurtainStage: React.FC<HeroCurtainStageProps> = ({
   };
 
   useEffect(() => {
+    const video = videoRef.current;
+    if (video) {
+      video.defaultMuted = true;
+      video.muted = true;
+      video.playsInline = true;
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', 'true');
+      video.setAttribute('muted', '');
+    }
     return () => {
       clearRevealTimer();
     };
@@ -140,36 +149,94 @@ export const HeroCurtainStage: React.FC<HeroCurtainStageProps> = ({
 
   const startPlayback = () => {
     playbackUnlockedRef.current = true;
-    onOpenInvitation?.();
     const video = videoRef.current;
-    if (!video) return;
+    if (!video) {
+      onOpenInvitation?.();
+      return;
+    }
 
     clearRevealTimer();
     setShowText(false);
     setPhase('playing');
 
-    try {
-      video.currentTime = 0;
-    } catch {
-      // Safe fallback if video metadata is still settling
+    // Enforce Safari iOS inline muted playback properties synchronously inside tap gesture
+    video.defaultMuted = true;
+    video.muted = true;
+    video.playsInline = true;
+
+    if (video.ended || video.currentTime > 0.25) {
+      try {
+        video.currentTime = 0;
+      } catch {
+        // Ignore seek error while metadata settles
+      }
     }
 
+    const scheduleRevealFallback = () => {
+      clearRevealTimer();
+      revealTimerRef.current = window.setTimeout(() => {
+        const v = videoRef.current;
+        if (!v) return;
+        if (!v.paused || v.ended || v.currentTime >= 1.5) {
+          setShowText(true);
+        } else {
+          // If iOS stalled briefly, attempt resume once more
+          v.muted = true;
+          v.play()
+            .then(() => {
+              window.setTimeout(() => setShowText(true), 1800);
+            })
+            .catch(() => {
+              // Keep tap button available if Safari blocked playback
+              playbackUnlockedRef.current = false;
+              setPhase('idle');
+            });
+        }
+      }, 2100);
+    };
+
+    // Trigger video.play() synchronously BEFORE audio/state side effects for iOS Safari priority
     const playPromise = video.play();
     if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        // Fallback if playback is interrupted
-      });
+      playPromise
+        .then(() => {
+          scheduleRevealFallback();
+        })
+        .catch(() => {
+          // On slow mobile connection, Safari may still be loading metadata; retry on canplay
+          if (video.readyState < 2) {
+            const retryOnCanPlay = () => {
+              video.removeEventListener('canplay', retryOnCanPlay);
+              if (!playbackUnlockedRef.current) return;
+              video.muted = true;
+              video
+                .play()
+                .then(() => {
+                  scheduleRevealFallback();
+                })
+                .catch(() => {
+                  playbackUnlockedRef.current = false;
+                  setPhase('idle');
+                });
+            };
+            video.addEventListener('canplay', retryOnCanPlay, { once: true });
+            video.load();
+          } else {
+            playbackUnlockedRef.current = false;
+            setPhase('idle');
+          }
+        });
+    } else {
+      scheduleRevealFallback();
     }
 
-    revealTimerRef.current = window.setTimeout(() => {
-      setShowText(true);
-    }, 2000);
+    onOpenInvitation?.();
   };
 
   const handleTimeUpdate = () => {
     const video = videoRef.current;
     if (!video) return;
-    if (phase === 'playing' && !showText && video.currentTime >= 2) {
+    if (phase === 'playing' && !showText && !video.paused && video.currentTime >= 2) {
       setShowText(true);
       clearRevealTimer();
     }
@@ -246,10 +313,11 @@ export const HeroCurtainStage: React.FC<HeroCurtainStageProps> = ({
                 e.stopPropagation();
                 startPlayback();
               }}
-              className="group px-6 py-3.5 rounded-full bg-light-primary/92 hover:bg-light-primary shadow-[0_12px_36px_rgba(0,0,0,0.55)] border border-champagne-gold/45 text-light-on-primary backdrop-blur-sm flex items-center gap-2.5 font-label text-sm transition-transform duration-200 hover:scale-[1.03] cursor-pointer focus-visible:outline-2 focus-visible:outline-champagne-gold"
+              className="group px-6 py-3 rounded-full bg-light-primary/92 hover:bg-light-primary shadow-[0_12px_36px_rgba(0,0,0,0.55)] border border-champagne-gold/45 text-light-on-primary backdrop-blur-sm flex items-center gap-2.5 font-label text-sm transition-transform duration-200 hover:scale-[1.03] cursor-pointer focus-visible:outline-2 focus-visible:outline-champagne-gold"
             >
-              <Play className="w-4 h-4 fill-champagne-gold text-champagne-gold shrink-0" />
+             
               <span>{t.tapToOpen}</span>
+               <MailIcon className="w-4 h-4   shrink-0" />
             </button>
           </div>
         )}
@@ -265,7 +333,7 @@ export const HeroCurtainStage: React.FC<HeroCurtainStageProps> = ({
 
             {/* Sacred Arabic Bismillah kept untouched in Arabic with extra bottom breathing space */}
             <p
-              className="hc-line hc-bismillah hc-maroon font-arabic pb-[calc(var(--u)*2.2)] mb-[calc(var(--u)*0.8)]"
+              className="hc-line hc-bismillah hc-maroon font-arabic pb-[calc(var(--u)*2.2)] mb-[calc(var(--u)*4)]"
               lang="ar"
               dir="rtl"
               style={delay(0)}
@@ -321,7 +389,7 @@ export const HeroCurtainStage: React.FC<HeroCurtainStageProps> = ({
             </div>
 
             <p
-              className={`hc-line hc-tagline hc-maroon font-semibold text-balance max-w-[92%] ${
+              className={`hc-line mt-4 hc-tagline hc-maroon font-semibold text-balance max-w-[92%] ${
                 isTe
                   ? "font-[family-name:'Noto_Serif_Telugu',serif]"
                   : 'font-[family-name:var(--font-cormorant)] italic whitespace-nowrap'
@@ -331,14 +399,15 @@ export const HeroCurtainStage: React.FC<HeroCurtainStageProps> = ({
               {t.tagline}
             </p>
 
-            <button
-              type="button"
-              onClick={handleScrollDown}
-              className="hc-line hc-btn mt-[calc(var(--u)*1.5)] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary/92 hover:bg-light-primary text-light-on-primary shadow-md font-label whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-champagne-gold"
-              style={delay(2000)}
-            >
-              <ChevronDown className="w-3.5 h-3.5 text-champagne-gold animate-bounce" />
+          <button
+  type="button"
+  onClick={handleScrollDown}
+  className="hc-line hc-btn mt-[calc(var(--u)*8)] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary/92 hover:bg-light-primary text-light-on-primary shadow-md font-label whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-champagne-gold"
+  style={delay(4550)}
+>
+              
               <span>{t.scrollDown}</span>
+              <ChevronDown className="w-3.5 h-3.5  animate-bounce" />
             </button>
           </div>
         </div>

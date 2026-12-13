@@ -548,14 +548,14 @@ export const ScratchRevealCard: React.FC<ScratchRevealCardProps> = ({ lang }) =>
               ))}
             </div>
 
-            <button
+            {/* <button
               type="button"
               onClick={handleResetScratch}
               className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-champagne-gold/35 hover:bg-champagne-gold/15 text-light-primary shadow-sm font-label text-xs transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-champagne-gold"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>{t.scratchAgain}</span>
-            </button>
+            </button> */}
           </div>
         )}
       </div>

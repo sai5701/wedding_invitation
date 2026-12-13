@@ -37,7 +37,11 @@ export const GalleryAndRsvp: React.FC<GalleryAndRsvpProps> = ({
   // User-action-only slide index (zero auto-scroll)
   const [centerIdx, setCenterIdx] = useState<number>(1);
   const [dragDeltaX, setDragDeltaX] = useState<number>(0);
-  const swipeStartXRef = useRef<number | null>(null);
+  const swipeStartRef = useRef<{
+    x: number;
+    y: number;
+    lock: 'horizontal' | 'vertical' | null;
+  } | null>(null);
 
   const [fullName, setFullName] = useState('');
   const [blessing, setBlessing] = useState('');
@@ -55,27 +59,53 @@ export const GalleryAndRsvp: React.FC<GalleryAndRsvpProps> = ({
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    swipeStartXRef.current = e.clientX;
+    swipeStartRef.current = { x: e.clientX, y: e.clientY, lock: null };
     setDragDeltaX(0);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (swipeStartXRef.current === null) return;
-    const rawDelta = e.clientX - swipeStartXRef.current;
-    setDragDeltaX(Math.max(-60, Math.min(60, rawDelta * 0.45)));
+    const start = swipeStartRef.current;
+    if (!start) return;
+
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+
+    if (start.lock === null && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+      if (Math.abs(dy) >= Math.abs(dx)) {
+        start.lock = 'vertical';
+        setDragDeltaX(0);
+        return;
+      }
+      start.lock = 'horizontal';
+    }
+
+    if (start.lock === 'horizontal') {
+      setDragDeltaX(Math.max(-60, Math.min(60, dx * 0.45)));
+    }
   };
 
   const handlePointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (swipeStartXRef.current === null) return;
-    const delta = e.clientX - swipeStartXRef.current;
-    swipeStartXRef.current = null;
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
     setDragDeltaX(0);
 
-    if (delta > 40) {
-      handlePrev();
-    } else if (delta < -40) {
-      handleNext();
+    if (!start || start.lock !== 'horizontal') return;
+
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx > 0) {
+        handlePrev();
+      } else {
+        handleNext();
+      }
     }
+  };
+
+  const handlePointerCancel = () => {
+    swipeStartRef.current = null;
+    setDragDeltaX(0);
   };
 
   const buildWhatsAppShareUrl = (data: { fullName: string; blessing: string }) => {
@@ -178,7 +208,7 @@ export const GalleryAndRsvp: React.FC<GalleryAndRsvpProps> = ({
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerEnd}
-          onPointerCancel={handlePointerEnd}
+          onPointerCancel={handlePointerCancel}
           style={{ perspective: '1200px' }}
           className="relative z-10 mt-8 h-[310px] sm:h-[390px] md:h-[430px] w-full max-w-3xl mx-auto select-none touch-pan-y"
         >

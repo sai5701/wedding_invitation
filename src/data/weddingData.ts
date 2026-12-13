@@ -37,7 +37,7 @@ export const HOST_EMAIL = 'vsaikrishnainstade@gmail.com';
 export const HOST_WHATSAPP_NUMBER = (
   import.meta.env.VITE_HOST_WHATSAPP_NUMBER || '8686417817'
 ).replace(/[^\d]/g, '');
-export const INVITATION_TITLE = 'The Beginning of our forever';
+export const INVITATION_TITLE = 'A New Beginning';
 
 export const COUPLE_DETAILS = {
   groom: {
@@ -47,7 +47,7 @@ export const COUPLE_DETAILS = {
     mother: 'Mrs. Sajida Khan',
   },
   bride: {
-    name: 'Dr. Ameera Muskan',
+    name: 'Ameera Muskan',
     qualification: 'Pharm D',
     father: 'Mr. Amjad',
     mother: 'Mrs. Jasmin',

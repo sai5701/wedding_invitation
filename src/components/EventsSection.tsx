@@ -18,25 +18,30 @@ const EVENTS_FIT_STYLES = `
   top: 14%;
   bottom: 48%;
 }
+
 .ev-kicker {
-  font-size: clamp(12px, calc(var(--eu) * 4.0), 21px);
-  line-height: 1.08;
-}
-.ev-title {
-  font-size: clamp(16px, calc(var(--eu) * 5.0), 26px);
+  font-size: clamp(14px, calc(var(--eu) * 4.6), 24px);
   line-height: 1.12;
 }
+
+.ev-title {
+  font-size: clamp(19px, calc(var(--eu) * 5.8), 30px);
+  line-height: 1.15;
+}
+
 .ev-meta {
-  font-size: clamp(10px, calc(var(--eu) * 2.7), 14px);
+  font-size: clamp(12px, calc(var(--eu) * 3.2), 16px);
+  line-height: 1.35;
+}
+
+.ev-venue {
+  font-size: clamp(14px, calc(var(--eu) * 3.7), 19px);
   line-height: 1.3;
 }
-.ev-venue {
-  font-size: clamp(11.5px, calc(var(--eu) * 3.1), 16px);
-  line-height: 1.25;
-}
+
 .ev-addr {
-  font-size: clamp(9px, calc(var(--eu) * 2.3), 12.5px);
-  line-height: 1.28;
+  font-size: clamp(11px, calc(var(--eu) * 2.8), 15px);
+  line-height: 1.32;
 }
 .ev-btn {
   font-size: clamp(9.5px, calc(var(--eu) * 2.5), 13px);
@@ -54,11 +59,11 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ lang }) => {
   const nikah = CEREMONIES.find((c) => c.id === 'nikah') ?? CEREMONIES[0];
   const walima = CEREMONIES.find((c) => c.id === 'walima') ?? CEREMONIES[1];
 
-  // Trigger alternating left-to-right / right-to-left animation once 55% of image is scrolled into view
+  // Replay alternating location animation every time the card enters screen view
   useEffect(() => {
     const checkScroll = () => {
       const el = frameRef.current;
-      if (!el || revealed) return;
+      if (!el) return;
       const rect = el.getBoundingClientRect();
       if (rect.height <= 0) return;
 
@@ -67,22 +72,24 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ lang }) => {
       const visibleHeight = Math.max(0, visibleBottom - visibleTop);
       const ratio = visibleHeight / rect.height;
 
-      if (ratio >= 0.55 || rect.top <= window.innerHeight - rect.height * 0.55) {
+      if (ratio >= 0.3) {
         setRevealed(true);
+      } else if (visibleHeight === 0) {
+        setRevealed(false);
       }
     };
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.3) {
             setRevealed(true);
-            observer.disconnect();
-            break;
+          } else if (!entry.isIntersecting) {
+            setRevealed(false);
           }
         }
       },
-      { threshold: [0.55] }
+      { threshold: [0, 0.3] }
     );
 
     if (frameRef.current) {
@@ -96,7 +103,7 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ lang }) => {
       observer.disconnect();
       window.removeEventListener('scroll', checkScroll);
     };
-  }, [revealed]);
+  }, []);
 
   return (
     <section
@@ -185,7 +192,8 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ lang }) => {
 
           {/* Subtle Champagne Divider */}
           <div
-            className={`flex items-center justify-center gap-2 w-[45%] transition-opacity duration-700 delay-150 ${
+            style={{ transitionDelay: revealed ? '150ms' : '0ms' }}
+            className={`flex items-center justify-center gap-2 w-[45%] transition-opacity duration-700 ${
               revealed ? 'opacity-100' : 'opacity-0'
             }`}
             aria-hidden="true"
@@ -198,7 +206,8 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ lang }) => {
           {/* Valima Location — Right to Left staggered animation */}
           {walima && (
             <article
-              className={`flex flex-col items-center gap-[calc(var(--eu)*0.75)] transition-all duration-700 ease-out delay-200 ${
+              style={{ transitionDelay: revealed ? '200ms' : '0ms' }}
+              className={`flex flex-col items-center gap-[calc(var(--eu)*0.75)] transition-all duration-700 ease-out ${
                 revealed
                   ? 'opacity-100 translate-x-0'
                   : 'opacity-0 translate-x-10'

@@ -12,31 +12,31 @@ const COUPLE_FIT_STYLES = `
   container-name: cpstage;
 }
 .cp-band {
-  --cu: 1px;
+  --cu: 1px; 
   --cu: min(1cqw, 0.56cqh);
   top: 38.5%;
   bottom: 38.5%;
 }
 .cp-role {
-  font-size: clamp(13px, calc(var(--cu) * 4.5), 24px);
+  font-size: clamp(14px, calc(var(--cu) * 5), 24px);
   line-height: 1.1;
 }
 .cp-name {
-  font-size: clamp(12.5px, calc(var(--cu) * 3.85), 21px);
+  font-size: clamp(14.5px, calc(var(--cu) * 6), 29px);
   line-height: 1.15;
 }
 .cp-qual {
-  font-size: clamp(8.5px, calc(var(--cu) * 2.2), 12px);
+  font-size: clamp(8.5px, calc(var(--cu) * 3.5), 16px);
   line-height: 1.25;
   letter-spacing: 0.08em;
 }
 .cp-rel {
-  font-size: clamp(9px, calc(var(--cu) * 2.3), 12.5px);
+  font-size: clamp(12px, calc(var(--cu) * 3.5), 16px);
   line-height: 1.2;
   letter-spacing: 0.08em;
 }
 .cp-parent {
-  font-size: clamp(9.5px, calc(var(--cu) * 2.55), 14px);
+  font-size: clamp(12px, calc(var(--cu) * 4), 16px);
   line-height: 1.3;
 }
 `;
@@ -48,11 +48,11 @@ export const CoupleSection: React.FC<CoupleSectionProps> = ({ lang }) => {
   const frameRef = useRef<HTMLDivElement | null>(null);
   const [revealed, setRevealed] = useState(false);
 
-  // Trigger left-to-right / right-to-left animation once 55% of the image is scrolled into view
+  // Replay line-by-line animation every time the couple card enters screen view
   useEffect(() => {
     const checkScrollVisibility = () => {
       const el = frameRef.current;
-      if (!el || revealed) return;
+      if (!el) return;
       const rect = el.getBoundingClientRect();
       if (rect.height <= 0) return;
 
@@ -61,22 +61,24 @@ export const CoupleSection: React.FC<CoupleSectionProps> = ({ lang }) => {
       const visibleHeight = Math.max(0, visibleBottom - visibleTop);
       const ratio = visibleHeight / rect.height;
 
-      if (ratio >= 0.55 || rect.top <= window.innerHeight - rect.height * 0.55) {
+      if (ratio >= 0.3) {
         setRevealed(true);
+      } else if (visibleHeight === 0) {
+        setRevealed(false);
       }
     };
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.3) {
             setRevealed(true);
-            observer.disconnect();
-            break;
+          } else if (!entry.isIntersecting) {
+            setRevealed(false);
           }
         }
       },
-      { threshold: [0.55] }
+      { threshold: [0, 0.3] }
     );
 
     if (frameRef.current) {
@@ -90,7 +92,7 @@ export const CoupleSection: React.FC<CoupleSectionProps> = ({ lang }) => {
       observer.disconnect();
       window.removeEventListener('scroll', checkScrollVisibility);
     };
-  }, [revealed]);
+  }, []);
 
   return (
     <section id="story" aria-label="Couple Introduction" className="relative flex flex-col gap-6">

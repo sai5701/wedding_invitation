@@ -10,7 +10,7 @@ interface SplashLoaderProps {
 
 export const SplashLoader: React.FC<SplashLoaderProps> = ({
   onComplete,
-  durationMs = 8000,
+  durationMs = 5000,
   lang = 'en',
 }) => {
   const t = TRANSLATIONS[lang].splash;
@@ -63,9 +63,9 @@ export const SplashLoader: React.FC<SplashLoaderProps> = ({
           <p className="font-[family-name:var(--font-royal)] font-bold tracking-[0.18em] text-sm sm:text-base uppercase text-light-primary">
             {t.title}
           </p>
-          <p className="font-script text-2xl sm:text-3xl text-light-secondary">
+          {/* <p className="font-script text-2xl sm:text-3xl text-light-secondary">
             Ameera &amp; Faheem
-          </p>
+          </p> */}
           <p className="font-headline italic text-xs sm:text-sm text-light-on-surface-variant">
             {INVITATION_TITLE}
           </p>

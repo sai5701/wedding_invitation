@@ -52,7 +52,7 @@ export const CountdownAndSaveDate: React.FC<CountdownAndSaveDateProps> = ({ lang
             <h3
               className={`text-light-primary mt-1 leading-tight ${
                 isTe
-                  ? "font-[family-name:'Noto_Serif_Telugu',serif] text-2xl sm:text-3xl font-semibold"
+                  ? "font-[family-name:'Cinzel',serif] text-2xl sm:text-3xl font-semibold"
                   : 'font-script text-3xl sm:text-[2.4rem]'
               }`}
             >
