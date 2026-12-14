@@ -61,7 +61,7 @@ export const CoupleSection: React.FC<CoupleSectionProps> = ({ lang }) => {
       const visibleHeight = Math.max(0, visibleBottom - visibleTop);
       const ratio = visibleHeight / rect.height;
 
-      if (ratio >= 0.3) {
+      if (ratio >= 0.45) {
         setRevealed(true);
       } else if (visibleHeight === 0) {
         setRevealed(false);
@@ -71,14 +71,14 @@ export const CoupleSection: React.FC<CoupleSectionProps> = ({ lang }) => {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.3) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
             setRevealed(true);
           } else if (!entry.isIntersecting) {
             setRevealed(false);
           }
         }
       },
-      { threshold: [0, 0.3] }
+      { threshold: [0, 0.45] }
     );
 
     if (frameRef.current) {
@@ -130,48 +130,66 @@ export const CoupleSection: React.FC<CoupleSectionProps> = ({ lang }) => {
             {/* Bride Details (Left Column) — each line slides from left one after one */}
             <div className="flex flex-col items-center gap-[calc(var(--cu)*0.45)]">
               <span
-                style={{ transitionDelay: revealed ? '0ms' : '0ms' }}
-                className={`cp-role text-light-secondary transition-all duration-600 ease-out ${
+                style={{
+                  transitionDelay: revealed ? '350ms' : '0ms',
+                  transitionDuration: revealed ? '950ms' : '150ms',
+                }}
+                className={`cp-role text-light-secondary transition-all ease-out ${
                   isTe ? 'font-body font-semibold' : 'font-script'
                 } ${revealed ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}
               >
                 {t.brideRole}
               </span>
               <h3
-                style={{ transitionDelay: revealed ? '160ms' : '0ms' }}
-                className={`cp-name font-semibold text-light-primary text-balance transition-all duration-600 ease-out ${
+                style={{
+                  transitionDelay: revealed ? '570ms' : '0ms',
+                  transitionDuration: revealed ? '950ms' : '150ms',
+                }}
+                className={`cp-name font-semibold text-light-primary text-balance transition-all ease-out ${
                   isTe ? "font-[family-name:'Noto_Serif_Telugu',serif]" : 'font-headline italic'
                 } ${revealed ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}
               >
                 {t.brideName}
               </h3>
               <p
-                style={{ transitionDelay: revealed ? '320ms' : '0ms' }}
-                className={`cp-qual font-label text-light-secondary transition-all duration-600 ease-out ${
+                style={{
+                  transitionDelay: revealed ? '790ms' : '0ms',
+                  transitionDuration: revealed ? '950ms' : '150ms',
+                }}
+                className={`cp-qual font-label text-light-secondary transition-all ease-out ${
                   revealed ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
                 }`}
               >
                 {t.brideQual}
               </p>
               <span
-                style={{ transitionDelay: revealed ? '480ms' : '0ms' }}
-                className={`cp-rel font-headline italic font-semibold text-light-secondary mt-[calc(var(--cu)*0.3)] transition-all duration-600 ease-out ${
+                style={{
+                  transitionDelay: revealed ? '1010ms' : '0ms',
+                  transitionDuration: revealed ? '950ms' : '150ms',
+                }}
+                className={`cp-rel font-headline italic font-semibold text-light-secondary mt-[calc(var(--cu)*0.3)] transition-all ease-out ${
                   revealed ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
                 }`}
               >
                 {t.brideRel}
               </span>
               <p
-                style={{ transitionDelay: revealed ? '640ms' : '0ms' }}
-                className={`cp-parent font-body font-medium text-light-on-surface text-balance transition-all duration-600 ease-out ${
+                style={{
+                  transitionDelay: revealed ? '1230ms' : '0ms',
+                  transitionDuration: revealed ? '950ms' : '150ms',
+                }}
+                className={`cp-parent font-body font-medium text-light-on-surface text-balance transition-all ease-out ${
                   revealed ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
                 }`}
               >
                 {t.brideFather}
               </p>
               <p
-                style={{ transitionDelay: revealed ? '800ms' : '0ms' }}
-                className={`cp-parent font-body font-medium text-light-on-surface text-balance transition-all duration-600 ease-out ${
+                style={{
+                  transitionDelay: revealed ? '1450ms' : '0ms',
+                  transitionDuration: revealed ? '950ms' : '150ms',
+                }}
+                className={`cp-parent font-body font-medium text-light-on-surface text-balance transition-all ease-out ${
                   revealed ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
                 }`}
               >
@@ -181,7 +199,11 @@ export const CoupleSection: React.FC<CoupleSectionProps> = ({ lang }) => {
 
             {/* Vertical Champagne Gold Diamond Divider */}
             <div
-              className={`flex flex-col items-center justify-center gap-1.5 h-24 sm:h-28 transition-opacity duration-700 delay-150 ${
+              style={{
+                transitionDelay: revealed ? '380ms' : '0ms',
+                transitionDuration: revealed ? '1000ms' : '150ms',
+              }}
+              className={`flex flex-col items-center justify-center gap-1.5 h-24 sm:h-28 transition-opacity ${
                 revealed ? 'opacity-100' : 'opacity-0'
               }`}
               aria-hidden="true"
@@ -194,48 +216,66 @@ export const CoupleSection: React.FC<CoupleSectionProps> = ({ lang }) => {
             {/* Groom Details (Right Column) — each line slides from right one after one */}
             <div className="flex flex-col items-center gap-[calc(var(--cu)*0.45)]">
               <span
-                style={{ transitionDelay: revealed ? '80ms' : '0ms' }}
-                className={`cp-role text-light-secondary transition-all duration-600 ease-out ${
+                style={{
+                  transitionDelay: revealed ? '470ms' : '0ms',
+                  transitionDuration: revealed ? '950ms' : '150ms',
+                }}
+                className={`cp-role text-light-secondary transition-all ease-out ${
                   isTe ? 'font-body font-semibold' : 'font-script'
                 } ${revealed ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}
               >
                 {t.groomRole}
               </span>
               <h3
-                style={{ transitionDelay: revealed ? '240ms' : '0ms' }}
-                className={`cp-name font-semibold text-light-primary text-balance transition-all duration-600 ease-out ${
+                style={{
+                  transitionDelay: revealed ? '690ms' : '0ms',
+                  transitionDuration: revealed ? '950ms' : '150ms',
+                }}
+                className={`cp-name font-semibold text-light-primary text-balance transition-all ease-out ${
                   isTe ? "font-[family-name:'Noto_Serif_Telugu',serif]" : 'font-headline italic'
                 } ${revealed ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}
               >
                 {t.groomName}
               </h3>
               <p
-                style={{ transitionDelay: revealed ? '400ms' : '0ms' }}
-                className={`cp-qual font-label text-light-secondary transition-all duration-600 ease-out ${
+                style={{
+                  transitionDelay: revealed ? '910ms' : '0ms',
+                  transitionDuration: revealed ? '950ms' : '150ms',
+                }}
+                className={`cp-qual font-label text-light-secondary transition-all ease-out ${
                   revealed ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
                 }`}
               >
                 {t.groomQual}
               </p>
               <span
-                style={{ transitionDelay: revealed ? '560ms' : '0ms' }}
-                className={`cp-rel font-headline italic font-semibold text-light-secondary mt-[calc(var(--cu)*0.3)] transition-all duration-600 ease-out ${
+                style={{
+                  transitionDelay: revealed ? '1130ms' : '0ms',
+                  transitionDuration: revealed ? '950ms' : '150ms',
+                }}
+                className={`cp-rel font-headline italic font-semibold text-light-secondary mt-[calc(var(--cu)*0.3)] transition-all ease-out ${
                   revealed ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
                 }`}
               >
                 {t.groomRel}
               </span>
               <p
-                style={{ transitionDelay: revealed ? '720ms' : '0ms' }}
-                className={`cp-parent font-body font-medium text-light-on-surface text-balance transition-all duration-600 ease-out ${
+                style={{
+                  transitionDelay: revealed ? '1350ms' : '0ms',
+                  transitionDuration: revealed ? '950ms' : '150ms',
+                }}
+                className={`cp-parent font-body font-medium text-light-on-surface text-balance transition-all ease-out ${
                   revealed ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
                 }`}
               >
                 {t.groomFather}
               </p>
               <p
-                style={{ transitionDelay: revealed ? '880ms' : '0ms' }}
-                className={`cp-parent font-body font-medium text-light-on-surface text-balance transition-all duration-600 ease-out ${
+                style={{
+                  transitionDelay: revealed ? '1570ms' : '0ms',
+                  transitionDuration: revealed ? '950ms' : '150ms',
+                }}
+                className={`cp-parent font-body font-medium text-light-on-surface text-balance transition-all ease-out ${
                   revealed ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
                 }`}
               >

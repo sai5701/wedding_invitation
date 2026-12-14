@@ -72,7 +72,7 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ lang }) => {
       const visibleHeight = Math.max(0, visibleBottom - visibleTop);
       const ratio = visibleHeight / rect.height;
 
-      if (ratio >= 0.3) {
+      if (ratio >= 0.45) {
         setRevealed(true);
       } else if (visibleHeight === 0) {
         setRevealed(false);
@@ -82,14 +82,14 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ lang }) => {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.3) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
             setRevealed(true);
           } else if (!entry.isIntersecting) {
             setRevealed(false);
           }
         }
       },
-      { threshold: [0, 0.3] }
+      { threshold: [0, 0.45] }
     );
 
     if (frameRef.current) {
@@ -144,7 +144,11 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ lang }) => {
           {/* Nikah Location — Left to Right animation */}
           {nikah && (
             <article
-              className={`flex flex-col items-center gap-[calc(var(--eu)*0.75)] transition-all duration-700 ease-out ${
+              style={{
+                transitionDelay: revealed ? '380ms' : '0ms',
+                transitionDuration: revealed ? '1000ms' : '150ms',
+              }}
+              className={`flex flex-col items-center gap-[calc(var(--eu)*0.75)] transition-all ease-out ${
                 revealed
                   ? 'opacity-100 translate-x-0'
                   : 'opacity-0 -translate-x-10'
@@ -192,8 +196,11 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ lang }) => {
 
           {/* Subtle Champagne Divider */}
           <div
-            style={{ transitionDelay: revealed ? '150ms' : '0ms' }}
-            className={`flex items-center justify-center gap-2 w-[45%] transition-opacity duration-700 ${
+            style={{
+              transitionDelay: revealed ? '580ms' : '0ms',
+              transitionDuration: revealed ? '950ms' : '150ms',
+            }}
+            className={`flex items-center justify-center gap-2 w-[45%] transition-opacity ${
               revealed ? 'opacity-100' : 'opacity-0'
             }`}
             aria-hidden="true"
@@ -206,8 +213,11 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ lang }) => {
           {/* Valima Location — Right to Left staggered animation */}
           {walima && (
             <article
-              style={{ transitionDelay: revealed ? '200ms' : '0ms' }}
-              className={`flex flex-col items-center gap-[calc(var(--eu)*0.75)] transition-all duration-700 ease-out ${
+              style={{
+                transitionDelay: revealed ? '750ms' : '0ms',
+                transitionDuration: revealed ? '1000ms' : '150ms',
+              }}
+              className={`flex flex-col items-center gap-[calc(var(--eu)*0.75)] transition-all ease-out ${
                 revealed
                   ? 'opacity-100 translate-x-0'
                   : 'opacity-0 translate-x-10'

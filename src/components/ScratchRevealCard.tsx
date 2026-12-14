@@ -529,10 +529,11 @@ export const ScratchRevealCard: React.FC<ScratchRevealCardProps> = ({ lang }) =>
             </div>
 
             <div className="grid grid-cols-4 gap-2 sm:gap-3 w-full max-w-md">
-              {blocks.map((block) => (
+              {blocks.map((block, idx) => (
                 <div
                   key={block.label}
-                  className="relative overflow-hidden rounded-2xl bg-white border border-champagne-gold/30 shadow-[0_8px_22px_-8px_rgba(109,21,44,0.2)] py-3 px-2 text-center"
+                  style={{ '--cd-delay': `${180 + idx * 240}ms` } as React.CSSProperties}
+                  className="animate-countdown-zoom-out relative overflow-hidden rounded-2xl bg-white border border-champagne-gold/30 shadow-[0_8px_22px_-8px_rgba(109,21,44,0.2)] py-3 px-2 text-center"
                 >
                   <span
                     aria-hidden="true"

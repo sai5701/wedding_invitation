@@ -307,7 +307,7 @@ export const HeroCurtainStage: React.FC<HeroCurtainStageProps> = ({
       id="top"
       aria-label="Royal Wedding Invitation Reveal"
       style={stageStyle}
-      className="relative w-full overflow-hidden bg-[#2A0710] flex items-center justify-center select-none shadow-[0_24px_60px_-8px_rgba(109,21,44,0.55)]"
+      className="relative mb-10 w-full overflow-hidden bg-[#2A0710] flex items-center justify-center select-none shadow-[0_24px_60px_-8px_rgba(109,21,44,0.55)]"
     >
       <style>{STYLES}</style>
 

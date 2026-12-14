@@ -146,14 +146,15 @@
 
 @keyframes heartBlastParticle {
   0% {
-    transform: translate3d(-50%, -50%, 0) scale(0.45) rotate(0deg);
+    transform: translate3d(-50%, -50%, 0) scale(0.55) rotate(0deg);
     opacity: 1;
   }
-  65% {
-    opacity: 0.95;
+  45% {
+    transform: translate3d(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, 0px)), 0) scale(1.05) rotate(calc(var(--br, 140deg) * 0.6));
+    opacity: 1;
   }
   100% {
-    transform: translate3d(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, 0px)), 0) scale(0.15) rotate(var(--br, 140deg));
+    transform: translate3d(calc(-50% + var(--bx, 0px) * 1.15), calc(-50% + var(--by, 0px) + 18px), 0) scale(0.55) rotate(var(--br, 140deg));
     opacity: 0;
   }
 }
@@ -187,8 +188,19 @@
   }
 }
 
+@keyframes countdownZoomOut {
+  0% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
 .animate-heart-blast-particle {
-  animation: heartBlastParticle 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: heartBlastParticle 780ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: transform, opacity;
 }
 
@@ -199,6 +211,11 @@
 
 .animate-party-shot {
   animation: partyShotPiece var(--pd, 2.4s) cubic-bezier(0.2, 0.8, 0.3, 1) var(--pdelay, 0ms) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-countdown-zoom-out {
+  animation: countdownZoomOut 560ms cubic-bezier(0.22, 1, 0.36, 1) var(--cd-delay, 0ms) both;
   will-change: transform, opacity;
 }
 
