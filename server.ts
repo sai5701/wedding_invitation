@@ -84,9 +84,10 @@ async function sendWhatsAppCloudText(toDigits: string, body: string): Promise<bo
 }
 
 async function notifyHostViaWhatsApp(entry: PrivateRsvpEntry): Promise<boolean> {
-  const hostDigits = normalizeWhatsAppDigits(
-    process.env.HOST_WHATSAPP_NUMBER || '9908575719'
+  const rawHostDigits = normalizeWhatsAppDigits(
+    process.env.HOST_WHATSAPP_NUMBER || '919908575719'
   );
+  const hostDigits = rawHostDigits.length === 10 ? `91${rawHostDigits}` : rawHostDigits;
   if (!hostDigits) return false;
 
   const msg = `New Wedding Wish — Faheem & Ameera\n\nFrom: ${entry.fullName}\nWhatsApp: ${

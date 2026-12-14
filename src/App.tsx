@@ -126,7 +126,11 @@ export default function App() {
 
   useEffect(() => {
     ambientAudio.preload();
+    const unsubscribe = ambientAudio.subscribe((playing) => {
+      setMusicOn(playing);
+    });
     return () => {
+      unsubscribe();
       ambientAudio.stop();
     };
   }, []);
