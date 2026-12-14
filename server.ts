@@ -85,7 +85,7 @@ async function sendWhatsAppCloudText(toDigits: string, body: string): Promise<bo
 
 async function notifyHostViaWhatsApp(entry: PrivateRsvpEntry): Promise<boolean> {
   const hostDigits = normalizeWhatsAppDigits(
-    process.env.HOST_WHATSAPP_NUMBER || '8686417817'
+    process.env.HOST_WHATSAPP_NUMBER || '9908575719'
   );
   if (!hostDigits) return false;
 

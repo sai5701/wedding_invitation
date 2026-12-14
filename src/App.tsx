@@ -17,7 +17,7 @@ import { ambientAudio } from './utils/ambientAudio';
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [heroHeight, setHeroHeight] = useState<number | null>(null);
-  const [invitationOpened, setInvitationOpened] = useState(false);
+  const [scrollUnlocked, setScrollUnlocked] = useState(false);
   const [showGlobalHearts, setShowGlobalHearts] = useState(false);
   const [lang, setLang] = useState<AppLanguage>('en');
 
@@ -34,9 +34,9 @@ export default function App() {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  // Restrict scrolling until the user taps "Tap to Open Invitation"
+  // Restrict scrolling until the "Scroll Down" button appears on the UI
   useEffect(() => {
-    if (invitationOpened) return;
+    if (scrollUnlocked) return;
 
     window.scrollTo(0, 0);
     const html = document.documentElement;
@@ -89,7 +89,7 @@ export default function App() {
       window.removeEventListener('keydown', preventScrollKeys);
       window.removeEventListener('scroll', keepAtTop);
     };
-  }, [invitationOpened]);
+  }, [scrollUnlocked]);
 
   // Calculate full viewport height (header floats fixed over top without consuming hero height)
   useEffect(() => {
@@ -111,7 +111,7 @@ export default function App() {
   // Show sticky header and global 3D love symbols only after scrolling past the hero section
   useEffect(() => {
     const handleScroll = () => {
-      if (!invitationOpened) {
+      if (!scrollUnlocked) {
         setShowGlobalHearts(false);
         return;
       }
@@ -122,7 +122,7 @@ export default function App() {
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [heroHeight, invitationOpened]);
+  }, [heroHeight, scrollUnlocked]);
 
   useEffect(() => {
     ambientAudio.preload();
@@ -189,17 +189,17 @@ export default function App() {
         <HeroCurtainStage
           heroHeight={heroHeight}
           onOpenInvitation={() => {
-            setInvitationOpened(true);
             const started = ambientAudio.startFromInvitation();
             setMusicOn(started);
           }}
+          onScrollReady={() => setScrollUnlocked(true)}
           lang={lang}
         />
 
         {/* Global 3D love symbols rendered outside all section components (excluded from hero) */}
         {showGlobalHearts && <Floating3DHearts />}
 
-        <div className="flex-1 w-full mt-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12 flex flex-col gap-12 lg:gap-16">
+        <div className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12 flex flex-col gap-12 lg:gap-16">
           <ScratchRevealCard lang={lang} />
           <CoupleSection lang={lang} />
           <EventsSection lang={lang} />

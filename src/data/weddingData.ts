@@ -35,9 +35,9 @@ export interface RsvpRecord {
 
 export const HOST_EMAIL = 'vsaikrishnainstade@gmail.com';
 export const HOST_WHATSAPP_NUMBER = (
-  import.meta.env.VITE_HOST_WHATSAPP_NUMBER || '8686417817'
+  import.meta.env.VITE_HOST_WHATSAPP_NUMBER || '9908575719'
 ).replace(/[^\d]/g, '');
-export const INVITATION_TITLE = 'A New Beginning';
+export const INVITATION_TITLE = 'The Beginning of our forever';
 
 export const COUPLE_DETAILS = {
   groom: {

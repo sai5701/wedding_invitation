@@ -15,8 +15,8 @@ interface CountdownAndSaveDateProps {
 export const CountdownAndSaveDate: React.FC<CountdownAndSaveDateProps> = ({ lang }) => {
   const t = TRANSLATIONS[lang].calendar;
   const isTe = lang === 'te';
-  const nikahEvent = CEREMONIES.find((c) => c.id === 'nikah') ?? CEREMONIES[0];
-  const calendarUrl = buildGoogleCalendarUrl(nikahEvent);
+  const walimaEvent = CEREMONIES.find((c) => c.id === 'walima') ?? CEREMONIES[0];
+  const calendarUrl = buildGoogleCalendarUrl(walimaEvent);
 
   return (
     <section
@@ -69,10 +69,10 @@ export const CountdownAndSaveDate: React.FC<CountdownAndSaveDateProps> = ({ lang
               <span className="h-[1px] flex-1 bg-gradient-to-l from-champagne-gold/85 to-transparent sm:hidden" />
             </div>
 
-            {/* Clean two-line ceremony schedule */}
+            {/* Clean two-line reception & dinner schedule */}
             <div className="flex flex-col gap-1 text-xs sm:text-sm text-light-on-surface font-body">
-              <p className="font-medium leading-relaxed">{t.nikahLine}</p>
-              <p className="text-light-on-surface-variant leading-relaxed">{t.valimaLine}</p>
+              <p className="font-medium leading-relaxed">{t.valimaLine}</p>
+              <p className="text-light-on-surface-variant leading-relaxed">{t.dinnerLine}</p>
             </div>
 
             {/* Action Buttons */}
@@ -88,7 +88,7 @@ export const CountdownAndSaveDate: React.FC<CountdownAndSaveDateProps> = ({ lang
               </a>
               <button
                 type="button"
-                onClick={() => downloadIcsEvent(nikahEvent)}
+                onClick={() => downloadIcsEvent(walimaEvent)}
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white/95 border border-champagne-gold/45 shadow-sm font-label text-label-sm text-light-primary hover:bg-champagne-gold/15 whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-champagne-gold"
               >
                 <Download className="w-4 h-4 shrink-0" />

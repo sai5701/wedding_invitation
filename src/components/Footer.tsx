@@ -11,10 +11,10 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
   const isTe = lang === 'te';
 
   const quickLinks = [
-    { href: '#story', label: t.links.story },
     { href: '#events', label: t.links.events },
-    { href: '#gallery', label: t.links.gallery },
     { href: '#wishes', label: t.links.wishes },
+    { href: '#story', label: t.links.story },
+    { href: '#gallery', label: t.links.gallery },
   ];
 
   const handleBackToTop = () => {
@@ -24,26 +24,16 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
   return (
     <footer className="bg-light-surface-container-low/80 px-4 sm:px-6 py-7 sm:py-8 text-center shadow-[0_-6px_24px_-14px_rgba(109,21,44,0.12)]">
       <div className="max-w-3xl mx-auto flex flex-col items-center gap-2.5">
+        <p className="font-label text-[11px] sm:text-xs tracking-[0.2em] uppercase text-light-secondary">
+          {t.wishesFromLabel}
+        </p>
+
         <p
           className={`font-bold tracking-wider text-xl sm:text-2xl text-light-primary ${
             isTe ? "font-[family-name:'Noto_Serif_Telugu',serif]" : 'font-[family-name:var(--font-royal)]'
           }`}
         >
-          {t.namesLeft}{' '}
-          <span className="text-champagne-gold font-script text-2xl sm:text-3xl">&amp;</span>{' '}
-          {t.namesRight}
-        </p>
-
-        <p
-          className={`text-sm sm:text-base text-light-secondary ${
-            isTe ? 'font-body font-medium' : 'font-headline italic'
-          }`}
-        >
-          {t.dateLine}
-        </p>
-
-        <p className="font-body text-xs sm:text-sm text-light-on-surface-variant italic text-balance">
-          &ldquo;{t.quote}&rdquo;
+          {t.wishesNames}
         </p>
 
         <nav

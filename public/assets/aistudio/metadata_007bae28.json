@@ -1,0 +1,6 @@
+{
+  "name": "Noor & Ayaan — Wedding Invitation",
+  "description": "Digital Nikah & Walima wedding invitation for Noor Fatima and Ayaan Siddiqui featuring interactive velvet curtains, scratch-and-reveal keepsake, live countdown, ceremony schedule, gallery, and RSVP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

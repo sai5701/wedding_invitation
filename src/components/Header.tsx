@@ -85,13 +85,27 @@ export const Header: React.FC<HeaderProps> = ({
             aria-label={musicOn ? t.nav.musicPauseTitle : t.nav.musicPlayTitle}
             aria-pressed={musicOn}
             title={musicOn ? t.nav.musicPauseTitle : t.nav.musicPlayTitle}
-            className={`w-9 h-9 rounded-full bg-white/35 backdrop-blur-md shadow-sm flex items-center justify-center transition-opacity duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-champagne-gold ${
-              musicOn
-                ? 'text-light-primary opacity-100'
-                : 'text-light-primary/60 opacity-75 hover:opacity-100'
-            }`}
+            className="w-9 h-9 rounded-full bg-white/35 backdrop-blur-md shadow-sm flex items-center justify-center text-light-primary hover:bg-white/50 transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-champagne-gold"
           >
-            <Music className="w-4 h-4" />
+            {musicOn ? (
+              <Music className="w-4 h-4" />
+            ) : (
+              <svg
+                viewBox="0 0 24 24"
+                className="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+                <line x1="3" y1="3" x2="21" y2="21" />
+              </svg>
+            )}
           </button>
         </div>
       </div>

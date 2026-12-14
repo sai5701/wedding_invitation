@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { INVITATION_TITLE, SPLASH_LOGO_SRC } from '../data/weddingData';
+import { SPLASH_LOGO_SRC } from '../data/weddingData';
 import { AppLanguage, TRANSLATIONS } from '../data/translations';
 
 interface SplashLoaderProps {
@@ -48,7 +48,7 @@ export const SplashLoader: React.FC<SplashLoaderProps> = ({
         fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      <div className="flex flex-col items-center gap-5 max-w-xs w-full">
+      <div className="flex flex-col items-center gap-5 max-w-sm w-full">
         {/* Centered Logo Image with 8px rounded border and light background */}
         <div className="relative w-36 h-36 sm:w-44 sm:h-44 p-3.5 sm:p-4 rounded-[8px] border-2 border-champagne-gold/35 bg-white shadow-[0_12px_32px_-12px_rgba(109,21,44,0.18)] flex items-center justify-center">
           <img
@@ -66,8 +66,8 @@ export const SplashLoader: React.FC<SplashLoaderProps> = ({
           {/* <p className="font-script text-2xl sm:text-3xl text-light-secondary">
             Ameera &amp; Faheem
           </p> */}
-          <p className="font-headline italic text-xs sm:text-sm text-light-on-surface-variant">
-            {INVITATION_TITLE}
+          <p className="font-headline italic text-base sm:text-lg text-light-on-surface-variant">
+            {t.quote}
           </p>
         </div>
 

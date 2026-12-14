@@ -210,7 +210,7 @@ export const GalleryAndRsvp: React.FC<GalleryAndRsvpProps> = ({
           onPointerUp={handlePointerEnd}
           onPointerCancel={handlePointerCancel}
           style={{ perspective: '1200px' }}
-          className="relative z-10 mt-8 h-[310px] sm:h-[390px] md:h-[430px] w-full max-w-3xl mx-auto select-none touch-pan-y"
+          className="relative z-10 mt-8 h-[370px] sm:h-[460px] md:h-[510px] w-full max-w-3xl mx-auto select-none touch-pan-y"
         >
           {GALLERY_ITEMS.map((item, idx) => {
             const localized =
@@ -264,7 +264,7 @@ export const GalleryAndRsvp: React.FC<GalleryAndRsvpProps> = ({
                   transformStyle: 'preserve-3d',
                   zIndex,
                 }}
-                className={`absolute top-0 left-1/2 w-[62%] sm:w-[48%] md:w-[44%] h-[290px] sm:h-[370px] md:h-[410px] rounded-2xl overflow-hidden text-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-champagne-gold ${
+                className={`absolute top-0 left-1/2 w-[62%] sm:w-[48%] md:w-[44%] h-[350px] sm:h-[440px] md:h-[490px] rounded-2xl overflow-hidden text-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-champagne-gold ${
                   isCenter
                     ? 'shadow-[0_26px_58px_-14px_rgba(109,21,44,0.42)] opacity-100 cursor-grab active:cursor-grabbing'
                     : isAdjacent

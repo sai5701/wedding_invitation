@@ -4,6 +4,7 @@ export const TRANSLATIONS = {
   en: {
     splash: {
       title: 'Wedding Invitation',
+      quote: 'A new beginning',
       volumeHint: 'Increase your mobile volume',
     },
     nav: {
@@ -55,8 +56,8 @@ export const TRANSLATIONS = {
     calendar: {
       kicker: 'Save the Date',
       heading: 'Add to Your Calendar',
-      nikahLine: 'Nikah · 4:00 PM (Asar) · Masjid-e-Khadija',
       valimaLine: 'Valima · 7:00 PM · HNR Convention Hall, Nellore',
+      dinnerLine: 'Dinner to Follow – 8:00 PM',
       dayBadge: 'SUNDAY · 2027',
       googleBtn: 'Google Calendar',
       icsBtn: 'Apple .ICS',
@@ -126,7 +127,7 @@ export const TRANSLATIONS = {
       kicker: 'Warm Wishes',
       heading: 'Wedding Wishes & Duas',
       subtitle:
-        'Send your heartfelt wishes and duas directly to us on WhatsApp — nothing is shown publicly.',
+        'Send your heartfelt wishes and duas directly to us on WhatsApp.',
       namePlaceholder: 'Your Name',
       phonePlaceholder: 'WhatsApp Number (Optional)',
       wishPlaceholder: 'Write a wedding wish or dua for Ameera & Faheem...',
@@ -144,10 +145,8 @@ export const TRANSLATIONS = {
       heading: 'For Any Queries, Call',
     },
     footer: {
-      namesLeft: 'Ameera',
-      namesRight: 'Faheem',
-      dateLine: "January 17, 2027 · 9th Sha'ban 1448 AH",
-      quote: 'The Beginning of our forever',
+      wishesFromLabel: 'Best Wishes From',
+      wishesNames: 'Javeed & Jaffar',
       backToTop: 'Back to Top',
       links: {
         story: 'Couple',
@@ -160,6 +159,7 @@ export const TRANSLATIONS = {
   te: {
     splash: {
       title: 'వివాహ ఆహ్వానం',
+      quote: 'కొత్త ఆరంభం',
       volumeHint: 'మీ మొబైల్ వాల్యూమ్ పెంచండి',
     },
     nav: {
@@ -211,8 +211,8 @@ export const TRANSLATIONS = {
     calendar: {
       kicker: 'తేదీని సేవ్ చేయండి',
       heading: 'మీ క్యాలెండర్‌లో చేర్చండి',
-      nikahLine: 'నికాహ్ · సా. 4:00 గం. (అసర్) · మస్జిద్-ఎ-ఖదీజా',
       valimaLine: 'వలీమా · రా. 7:00 గం. · HNR కన్వెన్షన్ హాల్, నెల్లూరు',
+      dinnerLine: 'విందు భోజనం – రా. 8:00 గం.',
       dayBadge: 'ఆదివారం · 2027',
       googleBtn: 'గూగుల్ క్యాలెండర్',
       icsBtn: 'యాపిల్ .ICS',
@@ -221,7 +221,7 @@ export const TRANSLATIONS = {
       kicker: 'వధూవరులు',
       heading: 'వధువు & వరుడు',
       brideRole: 'వధువు',
-      brideName: 'డా. అమీరా ముస్కాన్',
+      brideName: 'అమీరా ముస్కాన్',
       brideQual: '(ఫార్మ్ డి / Pharm D)',
       brideRel: 'కుమార్తె',
       brideFather: 'శ్రీ అమ్జాద్',
@@ -282,7 +282,7 @@ export const TRANSLATIONS = {
       kicker: 'హృదయపూర్వక శుభాకాంక్షలు',
       heading: 'వివాహ శుభాకాంక్షలు & దుఆలు',
       subtitle:
-        'మీ శుభాకాంక్షలు మరియు ప్రార్థనలను నేరుగా మా వాట్సాప్‌కు పంపండి — ఇవి ఎక్కడా బహిరంగంగా చూపబడవు.',
+        'మీ శుభాకాంక్షలు మరియు ప్రార్థనలను నేరుగా మా వాట్సాప్‌కు పంపండి.',
       namePlaceholder: 'మీ పేరు',
       phonePlaceholder: 'వాట్సాప్ నంబర్ (ఐచ్ఛికం)',
       wishPlaceholder: 'అమీరా & ఫహీమ్ కోసం మీ శుభాకాంక్షలు లేదా దుఆ రాయండి...',
@@ -300,10 +300,8 @@ export const TRANSLATIONS = {
       heading: 'ఏవైనా వివరాల కోసం కాల్ చేయండి',
     },
     footer: {
-      namesLeft: 'అమీరా',
-      namesRight: 'ఫహీమ్',
-      dateLine: '17 జనవరి 2027 · 9వ షాబాన్ 1448 హిజ్రీ',
-      quote: 'మా శాశ్వత బంధానికి శుభారంభం',
+      wishesFromLabel: 'హృదయపూర్వక శుభాకాంక్షలు',
+      wishesNames: 'జావీద్ & జాఫర్',
       backToTop: 'పైకి వెళ్లండి',
       links: {
         story: 'వధూవరులు',

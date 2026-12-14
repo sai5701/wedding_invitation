@@ -10,6 +10,7 @@ type RevealPhase = 'idle' | 'playing' | 'ended';
 interface HeroCurtainStageProps {
   heroHeight?: number | null;
   onOpenInvitation?: () => void;
+  onScrollReady?: () => void;
   lang: AppLanguage;
 }
 
@@ -80,6 +81,7 @@ const STYLES = `
     opacity 900ms ease-out var(--d, 0ms),
     transform 900ms cubic-bezier(.2,.7,.2,1) var(--d, 0ms);
 }
+
 /* ---------- ornamental divider ---------- */
 .hc-orn {
   display: flex; align-items: center; justify-content: center;
@@ -118,6 +120,7 @@ const delay = (ms: number) => ({ '--d': `${ms}ms` } as React.CSSProperties);
 export const HeroCurtainStage: React.FC<HeroCurtainStageProps> = ({
   heroHeight,
   onOpenInvitation,
+  onScrollReady,
   lang,
 }) => {
   const t = TRANSLATIONS[lang].hero;
@@ -125,10 +128,18 @@ export const HeroCurtainStage: React.FC<HeroCurtainStageProps> = ({
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const revealTimerRef = useRef<number | null>(null);
+  const scrollReadyTimerRef = useRef<number | null>(null);
   const playbackUnlockedRef = useRef(false);
+  const scrollReadyFiredRef = useRef(false);
 
   const [phase, setPhase] = useState<RevealPhase>('idle');
   const [showText, setShowText] = useState(false);
+
+  const notifyScrollReady = () => {
+    if (scrollReadyFiredRef.current) return;
+    scrollReadyFiredRef.current = true;
+    onScrollReady?.();
+  };
 
   const clearRevealTimer = () => {
     if (revealTimerRef.current !== null) {
@@ -149,11 +160,32 @@ export const HeroCurtainStage: React.FC<HeroCurtainStageProps> = ({
     }
     return () => {
       clearRevealTimer();
+      if (scrollReadyTimerRef.current !== null) {
+        window.clearTimeout(scrollReadyTimerRef.current);
+        scrollReadyTimerRef.current = null;
+      }
     };
   }, []);
 
+  useEffect(() => {
+    if (!showText) return;
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const waitMs = reducedMotion ? 50 : 4600;
+    scrollReadyTimerRef.current = window.setTimeout(() => {
+      notifyScrollReady();
+    }, waitMs);
+
+    return () => {
+      if (scrollReadyTimerRef.current !== null) {
+        window.clearTimeout(scrollReadyTimerRef.current);
+        scrollReadyTimerRef.current = null;
+      }
+    };
+  }, [showText]);
+
   const startPlayback = () => {
     playbackUnlockedRef.current = true;
+    scrollReadyFiredRef.current = false;
     const video = videoRef.current;
     if (!video) {
       onOpenInvitation?.();
@@ -256,6 +288,13 @@ export const HeroCurtainStage: React.FC<HeroCurtainStageProps> = ({
   const handleScrollDown = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     const targetTop = heroHeight ?? window.innerHeight;
+    if (!scrollReadyFiredRef.current) {
+      notifyScrollReady();
+      window.setTimeout(() => {
+        window.scrollTo({ top: targetTop, behavior: 'smooth' });
+      }, 30);
+      return;
+    }
     window.scrollTo({ top: targetTop, behavior: 'smooth' });
   };
 
